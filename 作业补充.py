@@ -148,3 +148,96 @@
 # ]
 # for i in test:
 #     print(f"用户名：{i['username']} 密码：{i['password']} 验证码：{i['code']} 期望结果：{i['result']}")
+# **题目1：**
+#
+# 1.定义一个程序员类 Coder ，一个睡觉方法 sleep, 一个幻想方法 imagine, 一个存款属性 money
+#
+# ```python
+# # 要求：
+# # 1.要求幻想方法和存款属性为私有方法和私有属性
+# # 2.每个方法实现内容可以通过print输出（内容自定义）
+# ```
+# class Coder:
+#     def __init__(self, money=0):
+#         self.__money = money
+#     def sleep(self):
+#         print("睡觉")
+#     def __imagine(self):
+#         print("幻想")
+#     def dream(self):
+#         self.__imagine()
+#     def work(self):
+#         print("写代码")
+#     def get_money(self):
+#         return self.__money
+#     def set_money(self, money):
+#         self.__money = money
+# coder = Coder(100)
+# coder.sleep()
+# coder.dream()
+# print("存款：", coder.get_money())
+# # 2.定义一个菜鸟类 Rookie 继承自程序员类 Coder, **覆盖重写**程序员类中的work 方法, 方法内容自定义
+# class Rookie(Coder):
+#     def work(self):
+#         print("菜鸟")
+# r = Rookie()
+# r.work()
+# # 3.定义一个大神类 God 继承自程序员类 Coder, **扩展重写**程序员类中的 work 方法, 方法内容自定义
+# class God(Coder):
+#     def work(self):
+#         super().work()
+#         print("大神")
+# g =God()
+# g.work()
+
+
+# **题目 2：图书管理系统中的书籍类**
+#
+# 设计一个Book类，要求：
+#
+# - 实例属性：title（书名）、author（作者）、is_borrowed（是否被借出，布尔值）
+#
+# - 提供公共方法：
+#
+# - - 获取书籍信息（返回包含书名、作者和借阅状态的字典）
+#   - 借阅书籍（如果未被借出则修改状态为已借出，返回成功与否[True成功、False 失败]）
+#   - 归还书籍（如果已被借出则修改状态为未借出，返回成功与否[True成功、False 失败]）
+class Book:
+    def __init__(self, bookname, name):
+        self.bookname = bookname
+        self.name= name
+        self.empty = False
+    def get_info(self):
+        return {"bookname": self.bookname,"name": self.name,"empty": self.empty,}
+    def borrow(self):
+        if self.empty:
+            return False
+        self.empty = True
+        return True
+    def return_book(self):
+        if not self.empty:
+            return False
+        self.empty = False
+        return True
+# ### 【提高题：选做】
+#
+#  1.题目需求如下：
+#
+# ```python
+# """
+# 需求：设计 SweetPotato 地瓜类
+# 1. 地瓜有两个实例属性：
+#     状态 state：初始状态为'生的'
+#     烧烤总时间 cooked_time：初始时间为0
+# 2. 定义 cook 方法, 形参为 time，传入本次烧烤时间
+#     1. 使用 烧烤总时间 对 本次烧烤时间 进行 累加，得到最新烧烤时间
+#     2. 根据 烧烤总时间, 设置地瓜的状态：
+#         0 <= 烧烤总时间 < 3 ： 生的
+#         3 <= 烧烤总时间 < 6 ： 半生不熟
+#         6 <= 烧烤总时间 < 8 ： 熟了
+#         大于等于8 ： 烤糊了
+# 3. 创建对象，调用方法，验证结果
+# """
+# ```
+#
+# 2.题目要求如下：
